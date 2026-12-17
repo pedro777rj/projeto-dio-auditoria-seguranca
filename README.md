@@ -446,3 +446,18 @@ Parâmetros identificados no formulário DVWA:
 A autenticação manual foi validada no ambiente de laboratório. Também foi identificada a necessidade de manter uma sessão autenticada para acessar o formulário.
 
 **Status:** a execução automatizada com Medusa ainda não foi concluída. Portanto, não são apresentados resultados de tentativas automatizadas nesta etapa.
+
+
+### 13.6 Medidas de mitigação
+
+Para reduzir os riscos identificados durante os testes realizados no DVWA, são recomendadas as seguintes medidas de segurança:
+
+- **Utilização de HTTPS:** proteger a comunicação entre o navegador e o servidor, evitando a exposição de credenciais durante a transmissão.
+- **Utilização do método POST:** evitar o envio de credenciais pelo método GET, reduzindo sua exposição na URL, no histórico do navegador e em logs.
+- **Limitação de tentativas:** implementar mecanismos para limitar a quantidade de tentativas de autenticação em determinado período.
+- **Bloqueio temporário:** bloquear temporariamente contas ou acessos após várias tentativas consecutivas de autenticação inválida.
+- **Senhas fortes:** exigir senhas complexas e evitar a utilização de credenciais padrão ou facilmente descobertas.
+- **Proteção de sessões:** configurar cookies com os atributos `HttpOnly`, `Secure` e `SameSite`, reduzindo riscos relacionados ao roubo e uso indevido de sessões.
+- **Monitoramento:** registrar e monitorar tentativas repetidas de autenticação, permitindo identificar possíveis ataques de força bruta.
+
+A aplicação dessas medidas contribui para reduzir a exposição de credenciais e dificultar ataques automatizados de força bruta contra formulários de autenticação.
