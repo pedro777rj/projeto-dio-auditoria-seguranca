@@ -429,3 +429,20 @@ O resultado confirmou que a sessão PHP estava válida e permitia realizar a aut
 ### Considerações
 
 Os testes manuais confirmaram o funcionamento do formulário e a identificação das respostas de sucesso e falha de autenticação.
+
+### 13.5 Auditoria automatizada com Medusa — situação
+
+O módulo `web-form` do Medusa foi identificado e suas opções foram consultadas com `medusa -M web-form -q`.
+
+Parâmetros identificados no formulário DVWA:
+
+- Método HTTP: GET
+- Caminho: `/dvwa/vulnerabilities/brute/`
+- Campo de usuário: `username`
+- Campo de senha: `password`
+- Campo de envio: `Login`
+- Mensagem de falha: `Username and/or password incorrect.`
+
+A autenticação manual foi validada no ambiente de laboratório. Também foi identificada a necessidade de manter uma sessão autenticada para acessar o formulário.
+
+**Status:** a execução automatizada com Medusa ainda não foi concluída. Portanto, não são apresentados resultados de tentativas automatizadas nesta etapa.
